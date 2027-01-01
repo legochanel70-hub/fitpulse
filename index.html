@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="loginGate" class="login-gate" hidden>
+    <div class="login-card">
+      <a class="brand login-brand" href="#" aria-label="FitPulse home"><span class="brand-mark"><span></span></span><span>FITPULSE</span></a>
+      <p class="panel-label" id="authEyebrow">WELCOME BACK</p>
+      <h1 id="authTitle">Sign in to FitPulse</h1>
+      <p class="auth-copy">Your workouts and medals stay on this browser.</p>
+      <form id="loginForm" class="auth-form">
+        <label>Email address<input type="email" name="email" autocomplete="username" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="start-button" type="submit">Sign in</button>
+        <button class="auth-switch" type="button" id="showRegister">Create a demo account</button>
+      </form>
+      <form id="registerForm" class="auth-form" hidden>
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Email address<input type="email" name="email" autocomplete="username" required></label>
+        <label>Password<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Confirm password<input type="password" name="confirmPassword" autocomplete="new-password" minlength="8" required></label>
+        <button class="start-button" type="submit">Create account</button>
+        <button class="auth-switch" type="button" id="showLogin">I already have an account</button>
+      </form>
+      <p id="authError" class="auth-error" role="alert" hidden></p>
+      <p class="auth-disclaimer">Demo sign-in only. This is not secure authentication: account data is stored in this browser, can be cleared or changed, and does not sync. Don’t use a password you use elsewhere.</p>
+    </div>
+  </section>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="FitPulse home">
+        <span class="brand-mark"><span></span></span>
+        <span>FITPULSE</span>
+      </a>
+
+      <nav class="nav-list" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="workouts">
+          <svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>
+          <span>Workouts</span>
+        </button>
+        <button class="nav-item" data-view="progress">
+          <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>Progress</span>
+        </button>
+        <button class="nav-item" data-view="medals">
+          <svg viewBox="0 0 24 24"><path d="M8 4h8l1 5a5 5 0 0 1-10 0l1-5zM8 7H4v2a4 4 0 0 0 4 4M16 7h4v2a4 4 0 0 1-4 4M12 14v4M9 21h6M10 18h4"/></svg>
+          <span>Medals</span>
+        </button>
+        <button class="nav-item" data-view="profile">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+          <span>Profile</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H6v-2.6h.4a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1L9.4 6l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2H15v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14H21a1.7 1.7 0 0 0-1.6 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="profile-chip" data-view="profile">
+          <div class="avatar">JD</div>
+          <div>
+            <strong>Jordan Diaz</strong>
+            <small>Premium</small>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="dateLabel">MONDAY, JAN 1</p>
+          <h1 id="pageTitle">Good morning, Jordan</h1>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="notificationsButton" aria-label="Notifications" title="Notifications">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="start-button" id="startWorkout">
+            <span>+</span> Start workout
+          </button>
+        </div>
+      </header>
+
+      <div id="page-dashboard" class="page-view">
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-icon flame">
+            <svg viewBox="0 0 24 24"><path d="M13.5 2.5c.5 4-2.7 5.2-2.7 8.2 0 1.5 1 2.5 2.3 2.5 2.1 0 3.4-1.8 3.4-4.1 2 1.7 3 4.1 3 6.4A8 8 0 0 1 4 15c0-4.8 3.4-7.4 6.5-9.8-.2 2.5.8 3.8 1.7 4.4.8-2.3.8-5.1 1.3-7.1z"/></svg>
+          </div>
+          <div class="stat-copy">
+            <span>Workout calories <small>(estimate)</small></span>
+            <strong><span id="dailyCalories">0</span> <small>kcal</small></strong>
+            <em id="calorieSubtitle">From workouts you finish in the app</em>
+          </div>
+          <button class="calorie-info" id="calorieInfo" aria-label="How calorie estimates work" title="How calorie estimates work">i</button>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon steps">
+            <svg viewBox="0 0 24 24"><path d="M7 14c-2 1-3 3-2 5 1 1 3 1 4 0 1-2 0-4-2-5zM17 5c-2 0-3 2-2 4 1 2 3 2 4 1 2-1 1-4-2-5zM10 9c-1 2 0 4 2 5 2 0 3-2 2-4-1-2-3-2-4-1z"/></svg>
+          </div>
+          <div class="stat-copy">
+            <span>Steps</span>
+            <strong>8,492 <small>steps</small></strong>
+            <em>84% of daily goal</em>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon heart">
+            <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>
+          </div>
+          <div class="stat-copy">
+            <span>Active minutes</span>
+            <strong>48 <small>min</small></strong>
+            <em>18 min above goal</em>
+          </div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel activity-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-label">ACTIVITY</p>
+              <h2>Weekly overview</h2>
+            </div>
+            <div class="period-wrap">
+              <button class="period-button" id="periodButton" aria-expanded="false">This week <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+              <div class="period-menu" id="periodMenu" hidden>
+                <button data-period="This week">This week</button>
+                <button data-period="Last week">Last week</button>
+                <button data-period="This month">This month</button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-axis">
+              <span>100</span><span>75</span><span>50</span><span>25</span><span>0</span>
+            </div>
+            <div class="chart" id="activityChart">
+              <div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="bars">
+                <div class="bar-column"><div class="bar" style="--height:55%"></div><span>Mon</span></div>
+                <div class="bar-column"><div class="bar" style="--height:78%"></div><span>Tue</span></div>
+                <div class="bar-column"><div class="bar" style="--height:68%"></div><span>Wed</span></div>
+                <div class="bar-column active"><div class="bar" style="--height:92%"><b>92%</b></div><span>Thu</span></div>
+                <div class="bar-column"><div class="bar" style="--height:48%"></div><span>Fri</span></div>
+                <div class="bar-column"><div class="bar" style="--height:70%"></div><span>Sat</span></div>
+                <div class="bar-column"><div class="bar" style="--height:38%"></div><span>Sun</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel goal-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-label">DAILY GOAL</p>
+              <h2>Today’s progress</h2>
+            </div>
+            <button class="more-button" id="goalOptions" aria-label="Goal options" title="Goal options">•••</button>
+          </div>
+          <div class="goal-ring">
+            <svg viewBox="0 0 180 180" aria-label="0 percent complete">
+              <circle class="ring-track" cx="90" cy="90" r="72"></circle>
+              <circle class="ring-progress" id="goalRingProgress" cx="90" cy="90" r="72"></circle>
+            </svg>
+            <div class="ring-copy"><strong id="goalPercent">0%</strong><span>completed</span></div>
+          </div>
+          <div class="goal-metrics">
+            <div><strong id="setsDone">0</strong><span>of 25 sets</span></div>
+            <div><strong id="goalCaloriesDone">0</strong><span>of 900 kcal</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="extra-grid">
+        <article class="panel hydration-panel">
+          <div class="panel-header">
+            <div><p class="panel-label">HYDRATION</p><h2>Water intake</h2></div>
+            <span class="water-emoji" aria-hidden="true">💧</span>
+          </div>
+          <div class="water-summary"><strong id="waterAmount">1.5</strong><span> / 2.5 L</span></div>
+          <div class="water-track"><span id="waterProgress"></span></div>
+          <div class="water-footer"><span id="waterGlasses">6 glasses logged</span><button class="small-action" id="addWater">+ Add glass</button></div>
+        </article>
+        <article class="panel sleep-panel">
+          <div class="panel-header">
+            <div><p class="panel-label">RECOVERY</p><h2>Last night's sleep</h2></div>
+            <span class="sleep-emoji" aria-hidden="true">☾</span>
+          </div>
+          <div class="sleep-summary"><strong>7h 42m</strong><span class="sleep-quality">Good quality</span></div>
+          <div class="sleep-track"><span></span></div>
+          <div class="water-footer"><span>Goal: 8 hours</span><button class="small-action" id="sleepDetails">View details</button></div>
+        </article>
+        <article class="panel streak-panel">
+          <div class="panel-header">
+            <div><p class="panel-label">CONSISTENCY</p><h2>Your weekly streak</h2></div>
+            <span class="streak-emoji" aria-hidden="true">✦</span>
+          </div>
+          <div class="streak-days">
+            <span class="done">M</span><span class="done">T</span><span class="done">W</span><span class="today">T</span><span>F</span><span>S</span><span>S</span>
+          </div>
+          <div class="water-footer"><span><strong>3 days</strong> in a row — keep it up!</span><button class="small-action" id="streakDetails">Details</button></div>
+        </article>
+      </section>
+
+      <section class="panel workout-section">
+        <div class="panel-header">
+          <div>
+            <p class="panel-label">UP NEXT</p>
+            <h2>Today’s workout</h2>
+          </div>
+          <button class="text-button" id="viewPlan">View full plan <span>→</span></button>
+        </div>
+        <div class="workout-card">
+          <div class="workout-visual">
+            <div class="exercise-illustration" aria-hidden="true">
+              <div class="illustration-head"></div>
+              <div class="illustration-body"></div>
+              <div class="illustration-arm left"></div>
+              <div class="illustration-arm right"></div>
+              <div class="illustration-leg left"></div>
+              <div class="illustration-leg right"></div>
+            </div>
+          </div>
+          <div class="workout-info">
+            <span class="workout-tag">UPPER BODY</span>
+            <h3>Full Body Strength</h3>
+            <div class="workout-meta">
+              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 min</span>
+              <span><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>8 exercises</span>
+              <span><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>Intermediate</span>
+            </div>
+          </div>
+          <button class="begin-button" id="beginWorkout">Begin <span>→</span></button>
+        </div>
+      </section>
+      <section class="panel recent-panel">
+        <div class="panel-header">
+          <div><p class="panel-label">YOUR ACTIVITY</p><h2>Recent workouts</h2></div>
+          <button class="text-button" data-view="workouts">See all <span>→</span></button>
+        </div>
+        <div class="recent-list">
+          <div class="recent-row"><span class="recent-icon strength">↗</span><div><strong>Lower Body Power</strong><small>Yesterday · 38 min · 320 kcal</small></div><span class="done-badge">Completed</span></div>
+          <div class="recent-row"><span class="recent-icon cardio">⌁</span><div><strong>Easy Morning Run</strong><small>Dec 30 · 26 min · 2.8 km</small></div><span class="done-badge">Completed</span></div>
+          <div class="recent-row"><span class="recent-icon mobility">✳</span><div><strong>Mobility & Stretch</strong><small>Dec 29 · 20 min · Recovery</small></div><span class="done-badge">Completed</span></div>
+        </div>
+      </section>
+      </div>
+
+      <section id="page-workouts" class="page-view alternate-page" hidden>
+        <section class="panel page-intro"><p class="panel-label">TRAINING LIBRARY</p><h2>Find your next workout</h2><p>Pick a session that fits your energy, schedule, and goals.</p></section>
+        <div class="filter-row" role="group" aria-label="Filter workouts">
+          <button class="filter-chip selected" data-filter="All">All workouts</button><button class="filter-chip" data-filter="Strength">Strength</button><button class="filter-chip" data-filter="Cardio">Cardio</button><button class="filter-chip" data-filter="Recovery">Recovery</button>
+        </div>
+        <div class="workout-library" id="workoutLibrary"></div>
+        <section class="panel history-panel"><div class="panel-header"><div><p class="panel-label">HISTORY</p><h2>Completed sessions</h2></div><span class="history-count">12 this month</span></div><div class="recent-list"><div class="recent-row"><span class="recent-icon strength">↗</span><div><strong>Lower Body Power</strong><small>Yesterday · 38 min · 320 kcal</small></div><span class="done-badge">Completed</span></div><div class="recent-row"><span class="recent-icon cardio">⌁</span><div><strong>Easy Morning Run</strong><small>Dec 30 · 26 min · 2.8 km</small></div><span class="done-badge">Completed</span></div><div class="recent-row"><span class="recent-icon mobility">✳</span><div><strong>Mobility & Stretch</strong><small>Dec 29 · 20 min · Recovery</small></div><span class="done-badge">Completed</span></div></div></section>
+      </section>
+
+      <section id="page-progress" class="page-view alternate-page" hidden>
+        <section class="panel page-intro"><p class="panel-label">YOUR JOURNEY</p><h2>Progress that adds up</h2><p>Small steps, steady effort, stronger you. Here's how your training is trending.</p></section>
+        <div class="progress-stats"><article class="stat-card"><div class="stat-copy"><span>Workouts this month</span><strong>12 <small>sessions</small></strong><em>3 more than last month</em></div></article><article class="stat-card"><div class="stat-copy"><span>Total active time</span><strong>9.4 <small>hours</small></strong><em>Across 4 training weeks</em></div></article><article class="stat-card"><div class="stat-copy"><span>Consistency</span><strong>86<small>%</small></strong><em>You're building a habit</em></div></article></div>
+        <section class="panel milestone-panel"><div class="panel-header"><div><p class="panel-label">MILESTONES</p><h2>Goals in motion</h2></div><button class="small-action" id="editGoals">Edit goals</button></div><div class="milestone"><div><strong>Move 4 days each week</strong><span>3 of 4 days this week</span></div><div class="milestone-track"><span style="width:75%"></span></div></div><div class="milestone"><div><strong>Reach 10,000 steps a day</strong><span>8,492 of 10,000 steps today</span></div><div class="milestone-track"><span style="width:85%"></span></div></div><div class="milestone"><div><strong>Complete 15 workouts</strong><span>12 of 15 this month</span></div><div class="milestone-track"><span style="width:80%"></span></div></div></section>
+        <section class="panel insight-panel"><span class="insight-icon">✦</span><div><p class="panel-label">A NOTE FOR YOU</p><h2>You're showing up consistently</h2><p>You've completed workouts on 3 consecutive days. A little recovery today can help you come back even stronger.</p></div></section>
+      </section>
+
+      <section id="page-medals" class="page-view alternate-page" hidden>
+        <section class="panel page-intro medal-intro"><p class="panel-label">MILESTONES & WINS</p><h2>Every workout counts</h2><p>Medals unlock automatically as you complete workouts in FitPulse. Your achievements stay on this browser.</p><div class="medal-score"><strong id="medalCount">0</strong><span>of 5 medals earned</span></div></section>
+        <div class="medal-grid" id="medalGrid"></div>
+      </section>
+
+      <section id="page-profile" class="page-view alternate-page" hidden>
+        <section class="panel page-intro"><p class="panel-label">YOUR ACCOUNT</p><h2>Profile & preferences</h2><p>Personalize your fitness experience and keep your goals up to date.</p></section>
+        <form class="panel settings-form" id="profileForm"><div class="profile-heading"><div class="avatar large-avatar">JD</div><div><h2>Jordan Diaz</h2><p>Member since October 2026</p></div></div><div class="form-grid"><label>Display name<input name="name" value="Jordan Diaz" required></label><label>Email address<input name="email" type="email" value="jordan@example.com" readonly></label><label>Fitness level<select name="level"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></label><label>Primary goal<select name="goal"><option>Build strength</option><option>Improve endurance</option><option>Stay active</option><option>Build flexibility</option></select></label><label>Body weight (kg)<input name="weightKg" type="number" min="25" max="300" step="0.1" value="70" required><small class="field-hint">Used only to personalize calorie estimates. Change the example value to yours.</small></label></div><button class="start-button form-submit" type="submit">Save profile</button></form>
+      </section>
+
+      <section id="page-settings" class="page-view alternate-page" hidden>
+        <section class="panel page-intro"><p class="panel-label">PREFERENCES</p><h2>Settings</h2><p>Make FitPulse feel right for your routine.</p></section>
+        <section class="panel preferences-panel"><h2>App preferences</h2><label class="preference-row"><span><strong>Workout reminders</strong><small>A gentle nudge on your training days</small></span><input type="checkbox" checked data-setting="reminders"><i></i></label><label class="preference-row"><span><strong>Daily activity summary</strong><small>See your progress at the end of the day</small></span><input type="checkbox" checked data-setting="summary"><i></i></label><label class="preference-row"><span><strong>Weekly goal</strong><small>How many days would you like to move?</small></span><select id="weeklyGoal"><option>3 days</option><option selected>4 days</option><option>5 days</option><option>6 days</option></select></label><div class="settings-save"><span id="settingsSaved" role="status"></span><button class="start-button" id="saveSettings">Save preferences</button></div><div class="signout-row"><div><strong>Demo account</strong><small id="signedInEmail"></small></div><button class="secondary-button" id="logoutButton">Sign out</button></div></section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="appDialog" class="app-dialog"><div class="dialog-shell"><button class="dialog-close" id="closeDialog" type="button" aria-label="Close dialog">×</button><div id="dialogContent"></div></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite">Workout started — let’s go!</div>
+  <script src="app.js"></script>
+</body>
+</html>
