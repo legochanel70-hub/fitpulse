@@ -26,3 +26,10 @@ Sign-in is a local demo only. Account records and app data live in browser stora
 Calories are estimates based on activity intensity, body weight, and the in-app timer. They are not measured by a device. Other sample dashboard health values are illustrative.
 
 Workout videos are embedded from their respective YouTube channels and require an internet connection.
+
+
+TO DO LIST:
+1. ranking system
+2. online 1v1 list
+3. make instagram account
+4. make app bigger
